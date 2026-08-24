@@ -19,7 +19,7 @@ wiki/ and re-run the script.
 - [Maps](#maps)
 - [Functions](#functions)
 - [Closures](#closures)
-- [Builtins](#builtins)
+- [Builtins](#builtins)
 - [Modules](#modules)
 - [When a program stops](#when-a-program-stops)
 - [Handling errors](#handling-errors)
@@ -1985,8 +1985,6 @@ print(reduce([1, 2, 3, 4], fn(acc, x) { return acc + x }, 0)) // 10
 The standard library stays small on purpose; see the
 [roadmap](../docs/milestones.md) for what is planned next.
 
----
-Previous: [Closures](#closures) | Next: [Modules](#modules)
 
 # Modules
 
