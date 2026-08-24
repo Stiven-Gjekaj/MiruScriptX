@@ -1535,6 +1535,17 @@ fn builtins_and_their_errors() {
         ("ends_with(\"hello.miru\", \".miru\")", "ok true"),
         ("starts_with(\"hello\", \"jelly\")", "ok false"),
         ("ends_with(\"hello\", \"jelly\")", "ok false"),
+        // Floored remainder: negative dividend wraps under a positive divisor.
+        // `%` stays truncated (`-7 % 3` is `-1`); `mod` is the wrapping form.
+        ("mod(-1, 10)", "ok 9"),
+        ("mod(-7, 3)", "ok 2"),
+        ("mod(7, 3)", "ok 1"),
+        ("mod(1, -10)", "ok -9"),
+        ("mod(7, -3)", "ok -2"),
+        ("mod(-7, -3)", "ok -1"),
+        ("mod(-7.0, 3.0)", "ok 2.0"),
+        ("mod(-1, 10.0)", "ok 9.0"),
+        ("mod(1, 0)", "err modulo by zero @ 1:1"),
         // An empty needle is a prefix and a suffix of everything, and a needle
         // longer than the string is neither.
         ("starts_with(\"a\", \"\")", "ok true"),
