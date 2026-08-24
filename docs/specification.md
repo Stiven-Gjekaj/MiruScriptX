@@ -1341,6 +1341,7 @@ of them as a value.
 | Builtin | Arguments | Result |
 | ------- | --------- | ------ |
 | `abs(n)` | 1 | The magnitude. |
+| `mod(n, d)` | 2 | The floored remainder of `n` by `d`. The sign follows `d`. A zero divisor is an error, with the same words `%` uses. |
 | `min(...)` | 1 or more | The smallest. |
 | `max(...)` | 1 or more | The largest. |
 | `floor(n)` | 1 | The largest integer that is not larger than `n`. Gives an `int`. |
@@ -1352,6 +1353,12 @@ of them as a value.
 | `float(v)` | 1 | A string or a number as a `float`. |
 | `sum(a)` | 1 array | The numbers in the array, added. An empty array gives `0`. |
 | `product(a)` | 1 array | The numbers in the array, multiplied. An empty array gives `1`. |
+
+
+`mod` is the floored remainder. `%` truncates toward zero, so `-7 % 3` is `-1`.
+`mod(-7, 3)` is `2`. The sign of `mod` follows the divisor: `mod(1, -10)` is
+`-9`. Use `mod` for wrapping (ring buffers, clocks, hash buckets); keep `%`
+when the truncated form is what you want.
 
 `sum` and `product` give an `int` for an array of integers, and a `float` for
 an array that has one or more floats. Section 5.2 gives the promotion rule.
