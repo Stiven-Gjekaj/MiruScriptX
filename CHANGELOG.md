@@ -21,6 +21,14 @@ semantic versioning.
   divisor refuses with the same words `%` uses, and floats match because `%`
   already accepts them.
 
+  The float form is built on `%` rather than on `a - d * floor(a / d)`. The
+  textbook spelling evaluates `inf * 0.0` for an infinite divisor, so
+  `mod(1.0, inf)` answered `nan` where `%` answers `1.0` and where the two
+  definitions agree anyway, and for a large quotient it multiplies a rounded
+  division back up, so `mod(1e20, 3.0)` answered `0.0` where the answer is `1`.
+  An infinite dividend has no floored remainder and is refused, the way `sqrt`
+  and `pow` refuse rather than inventing a `nan`.
+
 ## 2.0.0 (2026-08-17)
 
 **The language stops making exceptions for itself.** Version 1 kept one promise

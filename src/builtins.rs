@@ -1155,10 +1155,25 @@ fn floored_rem_i64(a: i64, b: i64) -> Option<i64> {
     }
 }
 
-/// Floored remainder of two floats. Same definition as the integer form:
-/// `a - b * floor(a / b)`. A zero divisor is refused by the caller.
+/// Floored remainder of two floats, built the same way as the integer form
+/// above: take the truncated remainder, then adjust by one divisor when the
+/// operands disagree in sign. A zero divisor is refused by the caller.
+///
+/// **Not `a - b * (a / b).floor()`**, which is the textbook spelling and is
+/// wrong twice. With `b` infinite it evaluates `inf * 0.0`, which is `nan`, so
+/// `mod(1.0, float("inf"))` answered `nan` where `%` answers `1.0` and where
+/// the floored and truncated remainders agree anyway. And for a large
+/// quotient the multiply undoes a division that has already rounded, so
+/// `mod(1e20, 3.0)` answered `0.0` where the answer is `1`. `%` is IEEE
+/// `fmod`, which is exact for every pair it accepts, and building on it
+/// inherits both properties.
 fn floored_rem_f64(a: f64, b: f64) -> f64 {
-    a - b * (a / b).floor()
+    let r = a % b;
+    if r != 0.0 && (r < 0.0) != (b < 0.0) {
+        r + b
+    } else {
+        r
+    }
 }
 
 /// `mod(n, d)` is the floored remainder of `n` by `d`. The sign follows `d`,
@@ -1192,7 +1207,17 @@ fn modulo(
             if d == 0.0 {
                 return Err("modulo by zero".to_string());
             }
-            Ok(Value::Float(floored_rem_f64(n, d)))
+            let result = floored_rem_f64(n, d);
+            // The same guard `pow` carries, for the same reason. An infinite
+            // dividend has no floored remainder, and answering `nan` would let
+            // it travel to a line with no connection to this one. Only an
+            // invented `nan` refuses: one that arrived in an argument is
+            // carried, because carrying a `nan` a program already had is not
+            // inventing one.
+            if result.is_nan() && !n.is_nan() && !d.is_nan() {
+                return Err("mod of an infinite number".to_string());
+            }
+            Ok(Value::Float(result))
         }
         (other, _) if !matches!(other, Value::Int(_) | Value::Float(_)) => Err(format!(
             "mod expects numbers but got a {}",
@@ -2709,6 +2734,28 @@ mod tests {
     fn mod_refuses_a_zero_divisor() {
         assert_eq!(err("mod(1, 0)"), "modulo by zero");
         assert_eq!(err("mod(1.0, 0.0)"), "modulo by zero");
+    }
+
+    #[test]
+    fn mod_does_not_invent_a_nan_from_an_infinity() {
+        // An infinite divisor is where floored and truncated agree, so this
+        // answers, and answers what `%` answers.
+        assert_eq!(out("print(mod(1.0, float(\"inf\")))"), "1.0\n");
+        assert_eq!(out("print(1.0 % float(\"inf\"))"), "1.0\n");
+        // The sign rule still holds for an infinite divisor.
+        assert_eq!(out("print(mod(1.0, 0.0 - float(\"inf\")))"), "-inf\n");
+        // An infinite dividend has no floored remainder, so it refuses rather
+        // than answering `nan`, which is what `sqrt` and `pow` do.
+        assert_eq!(err("mod(float(\"inf\"), 3.0)"), "mod of an infinite number");
+        // A `nan` that arrived in an argument is carried, not refused.
+        assert_eq!(out("print(mod(float(\"nan\"), 3.0))"), "nan\n");
+    }
+
+    #[test]
+    fn mod_is_exact_where_the_textbook_formula_is_not() {
+        // `a - d * floor(a / d)` rounds the division and multiplies the error
+        // back up: this answered 0.0. `%` is `fmod` and is exact.
+        assert_eq!(out("print(mod(float(\"1e20\"), 3.0))"), "1.0\n");
     }
 
     #[test]

@@ -1367,12 +1367,24 @@ either argument gives a float. A zero divisor gives the error `modulo by zero`,
 the same words `%` uses. Section 5.2 keeps `%` as the truncated form; `mod` is
 the form that wrapping needs.
 
+An infinite divisor is the one case where the floored and the truncated
+remainder agree, so `mod(1.0, inf)` is `1.0`, which is what `%` answers. An
+infinite dividend has no floored remainder and is an error, in the same way
+`sqrt` and `pow` refuse rather than answering `nan`. A `nan` that arrives in an
+argument is carried, because carrying one a program already has is not
+inventing one.
+
 ```
 print(mod(-1, 10))    // 9
 print(mod(-7, 3))     // 2
 print(mod(7, 3))      // 1, the same as 7 % 3
 print(mod(1, -10))    // -9
 print(mod(1, 0))      // Error: modulo by zero
+```
+
+```
+print(mod(1.0, float("inf")))    // 1.0
+print(mod(float("inf"), 3.0))    // Error: mod of an infinite number
 ```
 
 **`pow` refuses a negative base with an exponent that is not a whole number**,

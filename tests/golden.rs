@@ -1546,6 +1546,23 @@ fn builtins_and_their_errors() {
         ("mod(-7.0, 3.0)", "ok 2.0"),
         ("mod(-1, 10.0)", "ok 9.0"),
         ("mod(1, 0)", "err modulo by zero @ 1:1"),
+        // An infinite divisor is the case where floored and truncated agree,
+        // so it answers rather than refusing, and it answers what `%` does.
+        ("mod(1.0, float(\"inf\"))", "ok 1.0"),
+        ("1.0 % float(\"inf\")", "ok 1.0"),
+        // Sign still follows the divisor, even an infinite one.
+        ("mod(1.0, 0.0 - float(\"inf\"))", "ok -inf"),
+        // An infinite dividend has no floored remainder. Refusing beats
+        // inventing a `nan` that surfaces somewhere else.
+        (
+            "mod(float(\"inf\"), 3.0)",
+            "err mod of an infinite number @ 1:1",
+        ),
+        // A `nan` that arrived in an argument is carried, not refused.
+        ("mod(float(\"nan\"), 3.0)", "ok nan"),
+        // Built on `%` rather than on `a - d * floor(a / d)`, which rounds the
+        // division and then multiplies the error back up.
+        ("mod(float(\"1e20\"), 3.0)", "ok 1.0"),
         // An empty needle is a prefix and a suffix of everything, and a needle
         // longer than the string is neither.
         ("starts_with(\"a\", \"\")", "ok true"),
