@@ -158,7 +158,7 @@ fn log_all(prefix, ...rest) { for m in rest { print(prefix + m) } }
 ## What did not change
 
 Everything else. The evaluation order, the truth rules, equality and order, the
-shape of an error report, the module rules, the termination promise, and all 67
+shape of an error report, the module rules, the termination promise, and all 68
 builtin names are the statements they were in 1.0.
 
 A major version is permission, not an instruction.

@@ -320,6 +320,10 @@ let result = sort(by_name, fn(p) { return p.age })
 ## Math functions
 
 - `abs(x)` is the absolute value.
+- `mod(n, d)` is the floored remainder of `n` by `d`. The sign follows `d`, so
+  a negative dividend never gives a negative answer when `d` is positive.
+  Use it for wrapping (ring buffers, clock arithmetic, board edges); keep `%`
+  when you want the truncated remainder section 5 defines.
 - `min(...)` and `max(...)` take any number of numeric arguments.
 - `floor(x)`, `ceil(x)`, and `round(x)` return integers.
 - `sqrt(x)` is the square root (a float); `pow(base, exp)` raises to a power.
@@ -329,6 +333,8 @@ let result = sort(by_name, fn(p) { return p.age })
 
 ```
 print(abs(-3), min(3, 1, 2), max(3, 1, 2))   // 3 1 3
+print(mod(-1, 10), mod(-7, 3), mod(7, 3))    // 9 2 1
+print(mod(1, -10))                           // -9
 print(floor(2.7), ceil(2.1), round(2.5))     // 2 3 3
 print(sqrt(9), pow(2, 10))                    // 3.0 1024
 print(sum([1, 2, 3]), product([2, 3, 4]))     // 6 24
