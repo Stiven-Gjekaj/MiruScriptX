@@ -50,6 +50,30 @@ jobs:
             exit 1
           fi
 
+      # The same check for the other generated file, added because it was
+      # missing when it was needed. The pull request that added `mod` edited
+      # docs/language-reference.md by hand instead of running the script, and
+      # brought in a carriage return inside a table of contents entry and a
+      # Previous/Next footer that the generator strips from every lesson.
+      # Three platforms went green over it, because nothing compared the file
+      # to what its own script produces. The grammar had this check and the
+      # reference did not, which is the whole reason one drifted and the other
+      # could not.
+      #
+      # Both of those defects were replayed against this step before it landed:
+      # committed, they fail it; regenerated, they pass. Injecting them into
+      # the working tree proves nothing, because the script overwrites the file
+      # before the diff runs.
+      - name: Check the language reference is current
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          bash scripts/build_reference.sh
+          if ! git diff --quiet -- docs/language-reference.md; then
+            echo "::error::The language reference is out of date. Run scripts/build_reference.sh and commit the result."
+            git diff -- docs/language-reference.md
+            exit 1
+          fi
+
       # The two WebAssembly steps below run on one platform only. The target is
       # the same everywhere, so building it three times would cost three times
       # the minutes to learn one thing.
