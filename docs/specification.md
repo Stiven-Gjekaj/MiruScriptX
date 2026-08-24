@@ -1117,7 +1117,7 @@ contains the import.
 
 ## 8. Builtins
 
-There are 67 builtins. A program can use each of them without an import.
+There are 68 builtins. A program can use each of them without an import.
 
 A builtin refuses a caught error, and stops the program. There are two
 exceptions: `type` and `is_error` accept one, because a program uses them to
@@ -1341,6 +1341,7 @@ of them as a value.
 | Builtin | Arguments | Result |
 | ------- | --------- | ------ |
 | `abs(n)` | 1 | The magnitude. |
+| `mod(n, d)` | 2 | The floored remainder of `n` by `d`. The sign follows `d`. |
 | `min(...)` | 1 or more | The smallest. |
 | `max(...)` | 1 or more | The largest. |
 | `floor(n)` | 1 | The largest integer that is not larger than `n`. Gives an `int`. |
@@ -1357,6 +1358,22 @@ of them as a value.
 an array that has one or more floats. Section 5.2 gives the promotion rule.
 Overflow of the integer form is an error, as it is for each other integer
 operation. An element that is not a number is an error.
+
+**`mod` is the floored remainder.** The sign of the result is the sign of the
+divisor. A positive divisor never gives a negative result, so
+`mod(-1, 10)` is `9` and `mod(-7, 3)` is `2`. A negative divisor follows the
+same rule: `mod(1, -10)` is `-9`. Two integers give an integer. A float in
+either argument gives a float. A zero divisor gives the error `modulo by zero`,
+the same words `%` uses. Section 5.2 keeps `%` as the truncated form; `mod` is
+the form that wrapping needs.
+
+```
+print(mod(-1, 10))    // 9
+print(mod(-7, 3))     // 2
+print(mod(7, 3))      // 1, the same as 7 % 3
+print(mod(1, -10))    // -9
+print(mod(1, 0))      // Error: modulo by zero
+```
 
 **`pow` refuses a negative base with an exponent that is not a whole number**,
 because there is no real number for the result. A whole-number exponent is not

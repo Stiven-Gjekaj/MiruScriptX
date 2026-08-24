@@ -8,6 +8,19 @@ All notable changes to MiruScriptX are recorded here. The format is based on
 Keep a Changelog (https://keepachangelog.com), and the project aims to follow
 semantic versioning.
 
+## Unreleased
+
+### Added
+
+- **`mod(n, d)`, a floored remainder.** Closes #44. `%` truncates toward zero,
+  so `-7 % 3` is `-1`. That is correct for division and stays put under the
+  stability guarantee. Wrapping arithmetic wants the other answer: a ring
+  buffer, a clock face, a board that joins at the edges. Each of those had to
+  be written `((n % d) + d) % d`. `mod` is that form under one name. The sign
+  follows the divisor (`mod(-1, 10)` is `9`, `mod(1, -10)` is `-9`), a zero
+  divisor refuses with the same words `%` uses, and floats match because `%`
+  already accepts them.
+
 ## 2.0.0 (2026-08-17)
 
 **The language stops making exceptions for itself.** Version 1 kept one promise
