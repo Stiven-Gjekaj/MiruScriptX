@@ -1,6 +1,6 @@
 # The MiruScriptX Language Specification
 
-Version 2.0
+Version 2.1
 
 This document defines the MiruScriptX language. It tells you what a program
 means. The [wiki](../wiki/01-introduction.md) teaches the language, and the
@@ -119,11 +119,13 @@ async   await   case    const   default defer   enum    finally
 is      loop    match   pub     struct  until   use     yield
 ```
 
-**The lower sixteen have no meaning yet.** They are reserved and nothing else:
-using one is an error, and no construct in this document uses them. They are
-listed here because a keyword that is not written down is a name a program can
-be surprised by. A later 2.x may give one of them a grammar, which is an
-addition rather than a change, because using one is an error today.
+**The lower sixteen are the words version 2 took.** `match` is one of them and
+has a grammar, in section 5.8.3. The other fifteen have no meaning yet: they
+are reserved and nothing else, using one is an error, and no construct in this
+document uses them. They are listed here because a keyword that is not written
+down is a name a program can be surprised by. A later 2.x may give one of the
+fifteen a grammar, which is an addition rather than a change, because using one
+is an error today.
 
 Version 1 allowed all sixteen as ordinary names. `miru migrate -w` renames
 them, and reads a version 1 program in order to do it, so it still works from a

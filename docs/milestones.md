@@ -422,6 +422,42 @@ them:
   nothing. The order that works is: merge to `main`, dispatch to prove all five
   platforms build and run without publishing, and only then push the tag.
 
+## 2.1: one builtin, and the check that should have caught it
+
+Shipped. The first 2.x release, and it exercises section 2.3 of the guarantee
+rather than testing it: adding a builtin is the one thing a minor version is
+most clearly allowed to do.
+
+- **`mod(n, d)`, a floored remainder**, contributed in #54, closing #44. `%`
+  truncates toward zero and stays that way; `mod` is the wrapping form that a
+  ring buffer and a clock face want, and it had been written by hand as
+  `((n % d) + d) % d` in the example games.
+
+- **The float form is built on `%`, not on `a - d * floor(a / d)`.** The
+  textbook spelling shipped in the pull request and was wrong twice: it
+  evaluates `inf * 0.0` for an infinite divisor, so `mod(1.0, inf)` answered
+  `nan` where `%` answers `1.0`, and it multiplies a rounded division back up,
+  so `mod(1e20, 3.0)` answered `0.0` where the answer is `1`. Both were found
+  by asking what the four builtins 2.0 taught to refuse would do here.
+
+  **The lesson is that a new builtin inherits the last release's arguments.**
+  2.0 spent a whole part on refusing to invent a `nan`, and a builtin added a
+  week later reintroduced one, because nothing connected the two. A rule that
+  lives only in a changelog gets re-broken by the next thing that lands.
+
+- **CI now checks the language reference the way it checks the grammar.** The
+  same pull request edited the generated file by hand and brought in a carriage
+  return and a stray navigation footer, and three platforms went green over it.
+  Two files are generated and only one was checked; the checked one has never
+  drifted and the unchecked one drifted the first time it was touched. That is
+  not a coincidence worth arguing with.
+
+  Writing the check taught its own lesson: the first version of it passed
+  against both defects, because injecting them into the working tree proves
+  nothing when the script overwrites the file before the diff runs. **A guard
+  has to be shown failing.** Both defects were replayed as commits before it
+  landed.
+
 ## 2.0: the language stops making exceptions for itself
 
 Shipped, in six parts. A major version is the project's single most expensive
