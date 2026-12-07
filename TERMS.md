@@ -11,7 +11,7 @@ not use the Software.
 
 ## 1. License
 
-The Software is licensed under the MIT License, included in the
+The Software is licensed under the MPL-2.0 licence, included in the
 [LICENSE](LICENSE) file. That license is the authoritative statement of your
 rights to use, copy, modify, and distribute the Software. If anything here
 conflicts with the LICENSE file, the LICENSE file governs.
@@ -39,7 +39,7 @@ unlawful, and do not run untrusted MiruScriptX programs expecting isolation.
 ## 5. Contributions
 
 If you contribute to the Software, you agree that your contributions are
-licensed under the same MIT License as the rest of the project. See
+licensed under the same MPL-2.0 licence as the rest of the project. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for how to take part.
 
 ## 6. Project name

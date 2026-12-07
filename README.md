@@ -16,7 +16,7 @@ _Compiled to bytecode, run on a stack virtual machine_
   <a href="https://github.com/stiven-gjekaj/miruscriptx/actions/workflows/ci.yml"><img src="https://github.com/stiven-gjekaj/miruscriptx/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <a href="https://crates.io/crates/miruscriptx"><img src="https://img.shields.io/crates/v/miruscriptx?style=flat-square&color=blue" alt="The latest version on crates.io"/></a>
   <a href="https://github.com/stiven-gjekaj/miruscriptx/releases/latest"><img src="https://img.shields.io/github/v/release/stiven-gjekaj/miruscriptx?style=flat-square&color=blue&label=release" alt="The latest GitHub release"/></a>
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/license-mpl--2.0-green?style=flat-square" alt="MPL-2.0 License"/>
 </p>
 
 <p align="center">
@@ -349,7 +349,7 @@ If you find MiruScriptX useful, you can support its development here.
 
 ## License
 
-Released under the MIT License. See [LICENSE](LICENSE) for the full text, and
+Released under the MPL-2.0 licence. You can use it in any project. Changes to its own files must stay open under the same licence. See [LICENSE](LICENSE) for the full text, and
 [TERMS.md](TERMS.md) for the project terms.
 
 <div align="center">
