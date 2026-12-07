@@ -3,7 +3,7 @@ name = "miruscriptx-playground"
 version = "0.1.0"
 edition = "2021"
 description = "WebAssembly bindings that run MiruScriptX in a browser."
-license = "MIT"
+license = "MPL-2.0"
 publish = false
 
 [lib]
